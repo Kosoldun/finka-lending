@@ -5,7 +5,8 @@
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const EMAIL = 'finka06@bk.ru';
-  const MAX_PHONE = '+79082124366';
+  const TG = 'https://t.me/DunaevaOlesia';
+  const MAX_PROFILE = 'https://max.ru/u/f9LHodD0cOJKTmyvtHovifzR96Ny3LMDdge4ffiJGFWp1H2V874qK4MdgKI';
   let currentMessage = '';
 
   /* подсветка активного раздела в меню */
@@ -28,7 +29,7 @@
   }, { threshold: 0.12 });
   $$('.reveal').forEach(el => rev.observe(el));
 
-  /* анимация цифр — ИСПРАВЛЕНО: отсчёт от первого кадра, прогресс зажат в 0…1 */
+  /* анимация цифр */
   const animateCount = el => {
     const target = Number(el.dataset.count);
     if (!Number.isFinite(target)) return;
@@ -49,7 +50,7 @@
   }, { threshold: 0.6 });
   $$('[data-count]').forEach(el => counterObs.observe(el));
 
-  /* параллакс карточек — ИСПРАВЛЕНО: исходный наклон сохраняется */
+  /* параллакс карточек */
   const floats = $$('[data-speed]').map(el => {
     let angle = 0;
     try {
@@ -247,8 +248,7 @@
     copyText(currentMessage).then(() => toast('Текст скопирован — вставьте его в чат Telegram'));
   });
   const maxAction = () => {
-    const payload = currentMessage ? `${currentMessage}\n\nНаш контакт в MAX: ${MAX_PHONE}` : MAX_PHONE;
-    copyText(payload).then(() => toast(currentMessage ? 'Текст скопирован — вставьте в чат MAX' : 'Номер скопирован — найдите нас в MAX'));
+    copyText(currentMessage).then(() => toast('Текст скопирован — вставьте в чат MAX'));
   };
   $('#sendMax').addEventListener('click', maxAction);
   $('#maxDirect').addEventListener('click', maxAction);
