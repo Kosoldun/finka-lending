@@ -1,12 +1,11 @@
-/* ФИНКА — интерактив главной страницы: анимации, FAQ, калькулятор, форма заявки. */
+/* Финансы и Кадры — интерактив главной страницы: анимации, FAQ, калькулятор, форма заявки. */
 (() => {
   'use strict';
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BRAND = 'Финансы и Кадры';
   const EMAIL = 'finka06@bk.ru';
-  const TG = 'https://t.me/DunaevaOlesia';
-  const MAX_PROFILE = 'https://max.ru/u/f9LHodD0cOJKTmyvtHovifzR96Ny3LMDdge4ffiJGFWp1H2V874qK4MdgKI';
   let currentMessage = '';
 
   /* подсветка активного раздела в меню */
@@ -50,7 +49,7 @@
   }, { threshold: 0.6 });
   $$('[data-count]').forEach(el => counterObs.observe(el));
 
-  /* параллакс карточек */
+  /* параллакс карточек с сохранением наклона */
   const floats = $$('[data-speed]').map(el => {
     let angle = 0;
     try {
@@ -233,9 +232,10 @@
     if (!isEmail && !isPhone) { setError('contactInput', 'Укажите корректный телефон или email'); ok = false; }
     if (!consent) { setError('consent', 'Нужно согласие на обработку данных'); ok = false; }
     if (!ok) { const first = $('.invalid'); if (first) first.focus(); return; }
-    currentMessage = `Заявка с сайта ФИНКА\nИмя: ${name}\nКонтакт: ${contact}\n${message ? 'Комментарий: ' + message : ''}`.trim();
+    const subject = `Заявка с сайта «${BRAND}»`;
+    currentMessage = `${subject}\nИмя: ${name}\nКонтакт: ${contact}\n${message ? 'Комментарий: ' + message : ''}`.trim();
     $('#successPreview').textContent = currentMessage;
-    $('#sendEmail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Заявка с сайта ФИНКА')}&body=${encodeURIComponent(currentMessage)}`;
+    $('#sendEmail').href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(currentMessage)}`;
     form.hidden = true;
     success.hidden = false;
     toast('Заявка готова — выберите канал отправки');
